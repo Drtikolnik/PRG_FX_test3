@@ -1,16 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
-
 <?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.example.prg_fx_test3_minisudoku.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+<GridPane fx:id="grid1" maxHeight="800.0" maxWidth="600.0" minHeight="800.0" minWidth="600.0" prefHeight="800.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.prg_fx_test3_minisudoku.HelloController">
+  <columnConstraints>
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="150.0" minWidth="150.0" prefWidth="150.0" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="150.0" minWidth="150.0" prefWidth="150.0" />
+      <ColumnConstraints hgrow="SOMETIMES" maxWidth="150.0" minWidth="150.0" prefWidth="150.0" />
+      <ColumnConstraints hgrow="SOMETIMES" maxWidth="150.0" minWidth="150.0" prefWidth="150.0" />
+  </columnConstraints>
+  <rowConstraints>
+    <RowConstraints maxHeight="150.0" minHeight="150.0" prefHeight="150.0" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="150.0" minHeight="150.0" prefHeight="150.0" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="150.0" minHeight="150.0" prefHeight="150.0" vgrow="SOMETIMES" />
+      <RowConstraints maxHeight="150.0" minHeight="150.0" prefHeight="150.0" vgrow="SOMETIMES" />
+      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+  </rowConstraints>
+   <children>
+      <Button fx:id="kontrolujRadky" mnemonicParsing="false" onAction="#onKontrolaRadek" prefHeight="100.0" prefWidth="150.0" text="KONTROLUJ ŘÁDKY" GridPane.rowIndex="4" />
+      <Button fx:id="kontrolujSloupce" mnemonicParsing="false" onAction="#onKontrolaSloupcu" prefHeight="100.0" prefWidth="150.0" text="KONTROLUJ SLOUPCE" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+      <Button fx:id="kontrolujBloky" mnemonicParsing="false" onAction="#onKontrolaBloku" prefHeight="100.0" prefWidth="150.0" text="KONTROLUJ BLOKY" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+      <Button fx:id="kontrolujVse" mnemonicParsing="false" onAction="#onKontrolaVse" prefHeight="100.0" prefWidth="150.0" text="KONTROLUJ VŠE" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+      <HBox prefHeight="100.0" prefWidth="150.0" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="5">
+         <children>
+            <Button fx:id="reset" mnemonicParsing="false" onAction="#OnVymazatPokus" prefHeight="100.0" prefWidth="362.0" text="RESET" />
+         </children>
+      </HBox>
+   </children>
+</GridPane>
